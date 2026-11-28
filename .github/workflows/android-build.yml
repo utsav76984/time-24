@@ -1,25 +1,13 @@
-name: 24horc Android Cloud Build
+name: 24horc Android Cloud APK Build
 
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
-    inputs:
-      build_type:
-        description: 'Select Android build target'
-        required: true
-        default: 'all'
-        type: choice
-        options:
-          - all
-          - debug_apk
-          - release_aab
 
 jobs:
-  build:
-    name: Build Android Packages
+  build-apk:
+    name: Build Debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -32,82 +20,41 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: 3. Set up JDK 17 (Temurin)
+      - name: 3. Set up Java JDK 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'gradle'
 
-      - name: 4. Install Node Dependencies
-        run: |
-          npm ci || npm install
+      - name: 4. Set up Android SDK Tools
+        uses: android-actions/setup-android@v3
 
-      - name: 5. Build React Web Assets (Vite)
+      - name: 5. Install Dependencies (Clean Install)
+        run: |
+          npm ci
+
+      - name: 6. Build React Frontend (Vite)
         run: |
           npm run build
 
-      - name: 6. Sync Web Assets to Android Platform
+      - name: 7. Synchronize Capacitor Android Platform
         run: |
           npx cap sync android
 
-      - name: 7. Set Gradle Permissions
+      - name: 8. Grant Execution Permission for Gradle Wrapper
         run: |
           chmod +x ./android/gradlew
 
-      # -----------------------------------------------------------------
-      # Target A: Debug APK (Direct installation on Android phone)
-      # -----------------------------------------------------------------
-      - name: 8. Build Debug APK
-        if: ${{ github.event.inputs.build_type == null || github.event.inputs.build_type == 'all' || github.event.inputs.build_type == 'debug_apk' }}
+      - name: 9. Build Debug APK using Gradle
         run: |
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
-      - name: 9. Upload Debug APK Artifact
-        if: ${{ github.event.inputs.build_type == null || github.event.inputs.build_type == 'all' || github.event.inputs.build_type == 'debug_apk' }}
+      - name: 10. Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: 24horc-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
-      # -----------------------------------------------------------------
-      # Target B: Release AAB (Google Play Store Bundle)
-      # -----------------------------------------------------------------
-      - name: 10. Decode Release Signing Keystore (if secret is configured)
-        id: keystore-setup
-        if: ${{ (github.event.inputs.build_type == null || github.event.inputs.build_type == 'all' || github.event.inputs.build_type == 'release_aab') && env.HAS_KEYSTORE == 'true' }}
-        env:
-          HAS_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
-          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
-        run: |
-          mkdir -p android/app/signing
-          echo "$KEYSTORE_BASE64" | base64 -d > android/app/signing/release-keystore.jks
-          echo "KEYSTORE_DECODED=true" >> $GITHUB_OUTPUT
-
-      - name: 11. Build Release Android App Bundle (.aab)
-        if: ${{ github.event.inputs.build_type == null || github.event.inputs.build_type == 'all' || github.event.inputs.build_type == 'release_aab' }}
-        env:
-          SIGNING_KEYSTORE_PATH: ${{ steps.keystore-setup.outputs.KEYSTORE_DECODED == 'true' && 'signing/release-keystore.jks' || '' }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          cd android
-          ./gradlew bundleRelease
-
-      - name: 12. Cleanup Decoded Keystore
-        if: always()
-        run: |
-          rm -rf android/app/signing/release-keystore.jks || true
-
-      - name: 13. Upload Release AAB Artifact
-        if: ${{ github.event.inputs.build_type == null || github.event.inputs.build_type == 'all' || github.event.inputs.build_type == 'release_aab' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: 24horc-release-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: warn
-          retention-days: 30

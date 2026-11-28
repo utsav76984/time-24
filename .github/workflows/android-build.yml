@@ -20,31 +20,35 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: 3. Set up Java JDK 17 (Temurin)
+      - name: 3. Set up Java JDK 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
           cache: 'gradle'
 
       - name: 4. Set up Android SDK Tools
         uses: android-actions/setup-android@v3
 
-      - name: 5. Install Dependencies (Clean Install)
+      - name: 5. Verify Environment (Java & Gradle)
+        run: |
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+          chmod +x ./android/gradlew
+          cd android
+          ./gradlew --version
+
+      - name: 6. Install Node Dependencies
         run: |
           npm ci
 
-      - name: 6. Build React Frontend (Vite)
+      - name: 7. Build React Frontend (Vite)
         run: |
           npm run build
 
-      - name: 7. Synchronize Capacitor Android Platform
+      - name: 8. Synchronize Capacitor Android Platform
         run: |
           npx cap sync android
-
-      - name: 8. Grant Execution Permission for Gradle Wrapper
-        run: |
-          chmod +x ./android/gradlew
 
       - name: 9. Build Debug APK using Gradle
         run: |

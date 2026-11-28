@@ -1,16 +1,23 @@
-# React + Vite
+# time-24 (24horc)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **Make Every Hour Count.**
 
-Currently, two official plugins are available:
+A high-performance personal productivity and time-management application built with React, Vite, and Capacitor for Android.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Live Focus Engine**: Real-time sprint timer, progress tracker, and session logger.
+- **24-Hour Horizon**: Visual daily timeline with categorized time blocks (Sleep, Work, Deep Work, Study, Break, Personal Time).
+- **My Tasks**: Priority management, due dates, categories, and completion tracking.
+- **24-Hour Planner**: Full-day hour-by-hour planning with collision prevention.
+- **Calendar**: Month, Week, and Day calendar views.
+- **Time Tracking**: Focus analytics and sprint history.
+- **Productivity Reports**: Weekly output graphs and session metrics.
+- **Android Ready**: Capacitor integration with safe-area insets, dark status bar, hardware back button handling, and GitHub Actions cloud build pipeline.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Frontend**: React 19, Vite, React Router 7
+- **Styling**: Modern CSS variables (Midnight Black `#111116` + Electric Violet `#8B5CF6`)
+- **Mobile Engine**: Capacitor 8 (Android)
+- **CI/CD**: GitHub Actions for automated Debug APK and Release AAB cloud compilation

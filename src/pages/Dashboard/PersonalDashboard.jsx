@@ -13,6 +13,9 @@ import {
   ArrowRight,
   Zap,
   FolderKanban,
+  Target,
+  Sparkles,
+  TrendingUp,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/cards/Card/Card';
 import { Button } from '../../components/common/Button/Button';
@@ -38,6 +41,9 @@ import {
 import { loadUserSettings } from '../Settings/utils/settingsStorage';
 import './Dashboard.css';
 
+/**
+ * Premium Custom Chart Tooltip
+ */
 const CustomChartTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     const focusVal = payload[0]?.value || 0;
@@ -46,18 +52,24 @@ const CustomChartTooltip = ({ active, payload, label }) => {
 
     return (
       <div className="chart-custom-tooltip font-mono">
-        <div className="tooltip-title">{label} Breakdown</div>
+        <div className="tooltip-title">{label} Output</div>
         <div className="tooltip-item text-accent">
-          <span>Deep Work:</span>
-          <span>{focusVal} hrs</span>
+          <span className="tooltip-label">
+            <span className="tooltip-dot" style={{ backgroundColor: 'var(--accent-secondary)' }} />
+            Deep Work:
+          </span>
+          <span className="tooltip-value">{focusVal} hrs</span>
         </div>
         <div className="tooltip-item text-muted">
-          <span>Recovery:</span>
-          <span>{recoveryVal} hrs</span>
+          <span className="tooltip-label">
+            <span className="tooltip-dot" style={{ backgroundColor: '#475569' }} />
+            Recovery:
+          </span>
+          <span className="tooltip-value">{recoveryVal} hrs</span>
         </div>
         <div className="tooltip-total">
-          <span>Total Tracked:</span>
-          <span>{total} hrs</span>
+          <span>Total Logged:</span>
+          <span className="text-white">{total} hrs</span>
         </div>
       </div>
     );
@@ -69,6 +81,16 @@ export const PersonalDashboard = () => {
   const { user } = useAuth();
   const [currentDate] = useState(() => new Date());
   const todayStr = useMemo(() => getTodayString(), []);
+
+  // Formatted date string for header banner
+  const formattedDate = useMemo(() => {
+    return currentDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  }, [currentDate]);
 
   // 1. Live stored data states
   const [tasks, setTasks] = useState(() => loadTasksFromStorage());
@@ -271,7 +293,9 @@ export const PersonalDashboard = () => {
 
   return (
     <div className="dashboard-view">
-      {/* 1. Greeting & Briefing Banner */}
+      {/* ==========================================================================
+          1. Refined Header & Welcome Section
+          ========================================================================== */}
       <section className="dashboard-hero-banner">
         <div className="dashboard-hero-glow" aria-hidden="true" />
         <div className="dashboard-hero-content">
@@ -279,27 +303,32 @@ export const PersonalDashboard = () => {
             <Badge variant="violet" dot size="sm">
               Single-User Private Workspace
             </Badge>
-            <Badge variant="neutral" size="sm">
-              Personal Productivity OS
-            </Badge>
+            <span className="dashboard-date-pill font-mono">
+              <CalendarDays size={12} className="date-icon" />
+              {formattedDate}
+            </span>
           </div>
           <h1 className="dashboard-greeting-title">
-            Welcome back, <span className="text-accent">{user?.name || 'Owner'}</span>
+            Welcome back, <span className="greeting-name">{user?.name || 'Owner'}</span>
           </h1>
           <p className="dashboard-greeting-subtitle">
-            <strong>Make Every Hour Count.</strong> You have {pendingCount} tasks pending and {plannerBlocks.length} scheduled time blocks for today.
+            <span className="tagline-highlight">Make Every Hour Count.</span> You have{' '}
+            <strong className="stat-highlight">{pendingCount} tasks pending</strong> and{' '}
+            <strong className="stat-highlight">{plannerBlocks.length} scheduled time blocks</strong> for today.
           </p>
         </div>
       </section>
 
-      {/* 2. Top Metrics Grid: 4 Consistent Premium Metric Cards */}
+      {/* ==========================================================================
+          2. Top Metrics Grid: 4 Premium Metric Cards
+          ========================================================================== */}
       <section className="dashboard-metrics-grid">
         {/* Metric 1: Focus Logged Today */}
         <div className="dashboard-metric-card">
           <div className="metric-card-top">
             <span className="metric-card-label">Focus Logged Today</span>
             <div className="metric-card-icon-wrap metric-icon-violet">
-              <Clock size={17} strokeWidth={2.2} />
+              <Clock size={16} strokeWidth={2.2} />
             </div>
           </div>
           <div className="metric-card-value font-mono">
@@ -307,10 +336,13 @@ export const PersonalDashboard = () => {
           </div>
           <div className="metric-card-progress-wrap">
             <div className="metric-mini-progress-track">
-              <div className="metric-mini-progress-bar" style={{ width: `${sprintProgressPercent}%` }} />
+              <div
+                className="metric-mini-progress-bar bg-violet"
+                style={{ width: `${sprintProgressPercent}%` }}
+              />
             </div>
             <div className="metric-card-footer">
-              <span className="text-accent font-mono font-medium">Goal: {dailyGoalHours}h</span>
+              <span className="metric-footer-target font-mono">Goal: {dailyGoalHours}h</span>
               <span className="metric-dot-separator">•</span>
               <span className="metric-footer-note font-mono">{sprintProgressPercent}% achieved</span>
             </div>
@@ -322,7 +354,7 @@ export const PersonalDashboard = () => {
           <div className="metric-card-top">
             <span className="metric-card-label">Tasks Completed</span>
             <div className="metric-card-icon-wrap metric-icon-success">
-              <CheckCircle2 size={17} strokeWidth={2.2} />
+              <CheckCircle2 size={16} strokeWidth={2.2} />
             </div>
           </div>
           <div className="metric-card-value font-mono">
@@ -336,7 +368,9 @@ export const PersonalDashboard = () => {
               />
             </div>
             <div className="metric-card-footer">
-              <span className="text-success font-mono font-medium">{taskCompletionPercent}% complete</span>
+              <span className="metric-footer-target text-success font-mono">
+                {taskCompletionPercent}% complete
+              </span>
               <span className="metric-dot-separator">•</span>
               <span className="metric-footer-note">{pendingCount} pending</span>
             </div>
@@ -348,10 +382,10 @@ export const PersonalDashboard = () => {
           <div className="metric-card-top">
             <span className="metric-card-label">Active 24h Block</span>
             <div className="metric-card-icon-wrap metric-icon-sky">
-              <CalendarDays size={17} strokeWidth={2.2} />
+              <CalendarDays size={16} strokeWidth={2.2} />
             </div>
           </div>
-          <div className="metric-card-value text-accent" style={{ fontSize: '1.35rem', letterSpacing: '-0.01em' }}>
+          <div className="metric-card-value text-accent category-value">
             {activeBlockInfo.category}
           </div>
           <div className="metric-card-progress-wrap">
@@ -359,9 +393,11 @@ export const PersonalDashboard = () => {
               <div className="metric-mini-progress-bar bg-sky" style={{ width: '100%' }} />
             </div>
             <div className="metric-card-footer">
-              <span className="font-mono text-accent font-medium">{activeBlockInfo.startTime} – {activeBlockInfo.endTime}</span>
+              <span className="metric-footer-target font-mono text-sky">
+                {activeBlockInfo.startTime} – {activeBlockInfo.endTime}
+              </span>
               <span className="metric-dot-separator">•</span>
-              <span className="metric-footer-note">{activeBlockInfo.title}</span>
+              <span className="metric-footer-note text-truncate">{activeBlockInfo.title}</span>
             </div>
           </div>
         </div>
@@ -371,7 +407,7 @@ export const PersonalDashboard = () => {
           <div className="metric-card-top">
             <span className="metric-card-label">Weekly Focus Output</span>
             <div className="metric-card-icon-wrap metric-icon-warning">
-              <Zap size={17} strokeWidth={2.2} />
+              <Zap size={16} strokeWidth={2.2} />
             </div>
           </div>
           <div className="metric-card-value font-mono">
@@ -382,7 +418,9 @@ export const PersonalDashboard = () => {
               <div className="metric-mini-progress-bar bg-amber" style={{ width: `${weeklyPercent}%` }} />
             </div>
             <div className="metric-card-footer">
-              <span className="text-success font-mono font-medium">{weeklyPercent}% of weekly target</span>
+              <span className="metric-footer-target text-amber font-mono">
+                {weeklyPercent}% of target
+              </span>
               <span className="metric-dot-separator">•</span>
               <span className="metric-footer-note">Goal: {weeklyGoalHours}h</span>
             </div>
@@ -390,19 +428,24 @@ export const PersonalDashboard = () => {
         </div>
       </section>
 
-      {/* 3. Middle Grid: Live Focus Engine & 24h Visual Horizon */}
+      {/* ==========================================================================
+          3. Middle Grid: Live Focus Engine & 24h Visual Horizon
+          ========================================================================== */}
       <section className="dashboard-grid-two">
         {/* Live Focus Sprint Engine */}
         <Card className="active-timer-card">
           <CardHeader>
             <div className="section-card-header-row">
               <div className="section-card-title-group">
-                <Clock size={18} className="text-accent" />
+                <Clock size={17} className="text-accent" />
                 <CardTitle>Live Focus Engine</CardTitle>
               </div>
-              <Badge variant={isRunning ? 'violet' : 'neutral'} dot size="sm">
-                {isRunning ? 'Active Sprint' : 'Sprint Paused'}
-              </Badge>
+              <div className="timer-status-badge-wrap">
+                <span className={`timer-status-pulse ${isRunning ? 'pulse-running' : 'pulse-paused'}`} />
+                <span className="timer-status-text font-mono">
+                  {isRunning ? 'Active Sprint' : 'Sprint Paused'}
+                </span>
+              </div>
             </div>
             <CardDescription>
               Time-block your high-priority sprints without distraction.
@@ -413,7 +456,10 @@ export const PersonalDashboard = () => {
             <div className="timer-display-box">
               <div className="timer-task-info">
                 <div className="timer-task-left">
-                  <span className="timer-badge-label font-mono">ACTIVE TARGET</span>
+                  <span className="timer-badge-label font-mono">
+                    <Target size={11} className="target-icon" />
+                    ACTIVE TARGET
+                  </span>
                   <span className="timer-current-task">
                     {activeTimer?.taskTitle || dashboardTasks[0]?.title || 'Core Focus Sprint'}
                   </span>
@@ -424,7 +470,8 @@ export const PersonalDashboard = () => {
               <div className="timer-digits-row">
                 <span className="timer-huge-digits">{formatTimerDigits(timerSeconds)}</span>
                 <div className="timer-target-tag font-mono">
-                  <span>/ {dailyGoalHours}h Daily Goal</span>
+                  <span className="target-goal-text">/ {dailyGoalHours}h Goal</span>
+                  <span className="timer-percent-pill">{sprintProgressPercent}%</span>
                 </div>
               </div>
 
@@ -469,7 +516,7 @@ export const PersonalDashboard = () => {
           <CardHeader>
             <div className="section-card-header-row">
               <div className="section-card-title-group">
-                <CalendarDays size={18} className="text-accent" />
+                <CalendarDays size={17} className="text-accent" />
                 <CardTitle>Today's 24-Hour Horizon</CardTitle>
               </div>
               <Link to="/planner">
@@ -479,13 +526,29 @@ export const PersonalDashboard = () => {
               </Link>
             </div>
             <CardDescription>
-              Intuitive visual map of your 24.0 hours across rest, work, study, and life.
+              Visual map of your 24.0 hours across rest, work, study, and personal time.
             </CardDescription>
           </CardHeader>
 
           <CardContent>
-            {/* Horizontal Timeline Bar */}
             <div className="timeline-horizon-preview">
+              {/* Active Block Highlight Pill */}
+              <div className="current-block-highlight">
+                <div className="current-block-left">
+                  <span className="current-block-indicator" />
+                  <div className="current-block-info">
+                    <span className="current-block-label font-mono">ACTIVE BLOCK NOW</span>
+                    <span className="current-block-title">
+                      {activeBlockInfo.category}: {activeBlockInfo.title}
+                    </span>
+                  </div>
+                </div>
+                <span className="current-block-time font-mono">
+                  {activeBlockInfo.startTime} – {activeBlockInfo.endTime}
+                </span>
+              </div>
+
+              {/* Horizontal Timeline Bar */}
               <div className="horizon-bar-track">
                 {plannerBlocks.map((block) => {
                   const s = timeToMinutes(block.startTime);
@@ -512,23 +575,23 @@ export const PersonalDashboard = () => {
               <div className="horizon-ruler">
                 <div className="horizon-ruler-tick tick-00">
                   <div className="horizon-ruler-line" />
-                  <span className="horizon-ruler-label">00:00</span>
+                  <span className="horizon-ruler-label font-mono">00:00</span>
                 </div>
                 <div className="horizon-ruler-tick tick-06">
                   <div className="horizon-ruler-line" />
-                  <span className="horizon-ruler-label">06:00</span>
+                  <span className="horizon-ruler-label font-mono">06:00</span>
                 </div>
                 <div className="horizon-ruler-tick tick-12">
                   <div className="horizon-ruler-line" />
-                  <span className="horizon-ruler-label">12:00</span>
+                  <span className="horizon-ruler-label font-mono">12:00</span>
                 </div>
                 <div className="horizon-ruler-tick tick-18">
                   <div className="horizon-ruler-line" />
-                  <span className="horizon-ruler-label">18:00</span>
+                  <span className="horizon-ruler-label font-mono">18:00</span>
                 </div>
                 <div className="horizon-ruler-tick tick-24">
                   <div className="horizon-ruler-line" />
-                  <span className="horizon-ruler-label">24:00</span>
+                  <span className="horizon-ruler-label font-mono">24:00</span>
                 </div>
               </div>
 
@@ -564,14 +627,16 @@ export const PersonalDashboard = () => {
         </Card>
       </section>
 
-      {/* 4. Bottom Grid: Priority Tasks & Weekly Focus Analytics */}
+      {/* ==========================================================================
+          4. Bottom Grid: Priority Tasks & Weekly Focus Analytics
+          ========================================================================== */}
       <section className="dashboard-grid-two">
         {/* Priority Tasks Card */}
         <Card className="priority-tasks-section">
           <CardHeader>
             <div className="section-card-header-row">
               <div className="section-card-title-group">
-                <CheckSquare size={18} className="text-accent" />
+                <CheckSquare size={17} className="text-accent" />
                 <CardTitle>Priority Tasks Today</CardTitle>
                 <Badge variant="violet" size="sm">
                   {completedCount}/{tasks.length}
@@ -590,8 +655,10 @@ export const PersonalDashboard = () => {
 
           <CardContent>
             {dashboardTasks.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text-muted)', fontSize: '13px' }}>
-                No tasks created yet. Click "View All Tasks" to add your priorities.
+              <div className="dashboard-tasks-empty">
+                <Sparkles size={24} className="empty-icon text-accent" />
+                <p className="empty-title">No tasks created yet</p>
+                <p className="empty-subtitle">Click "View All Tasks" to add your priorities.</p>
               </div>
             ) : (
               <div className="dashboard-task-list">
@@ -608,9 +675,9 @@ export const PersonalDashboard = () => {
                         aria-label={task.completed ? 'Mark incomplete' : 'Mark completed'}
                       >
                         {task.completed ? (
-                          <CheckCircle2 size={19} className="task-check-icon checked" />
+                          <CheckCircle2 size={18} className="task-check-icon checked" />
                         ) : (
-                          <Circle size={19} className="task-check-icon unchecked" />
+                          <Circle size={18} className="task-check-icon unchecked" />
                         )}
                       </button>
                       <span className="task-item-title">{task.title}</span>
@@ -624,7 +691,7 @@ export const PersonalDashboard = () => {
                         </span>
                       )}
                       <Badge
-                        variant={task.priority === 'High' ? 'violet' : task.priority === 'Medium' ? 'neutral' : 'neutral'}
+                        variant={task.priority === 'High' ? 'violet' : 'neutral'}
                         size="sm"
                       >
                         {task.priority}
@@ -642,7 +709,7 @@ export const PersonalDashboard = () => {
           <CardHeader>
             <div className="section-card-header-row">
               <div className="section-card-title-group">
-                <BarChart3 size={18} className="text-accent" />
+                <BarChart3 size={17} className="text-accent" />
                 <CardTitle>Weekly Focus Breakdown</CardTitle>
               </div>
               <Link to="/reports">
@@ -660,44 +727,50 @@ export const PersonalDashboard = () => {
             {/* Chart Legend Summary */}
             <div className="chart-legend-row">
               <span className="chart-legend-item">
-                <span className="legend-color-dot" style={{ backgroundColor: 'var(--accent-primary)' }} />
+                <span className="legend-color-dot" style={{ backgroundColor: 'var(--accent-secondary)' }} />
                 <span className="legend-text">Deep Work</span>
               </span>
               <span className="chart-legend-item">
                 <span className="legend-color-dot" style={{ backgroundColor: '#475569' }} />
-                <span className="legend-text">Recovery / Other</span>
+                <span className="legend-text">Recovery / Breaks</span>
               </span>
+              <div className="chart-weekly-stat font-mono">
+                <TrendingUp size={12} className="trend-icon" />
+                <span>{weeklyFocusHours} hrs this week</span>
+              </div>
             </div>
 
             <div className="dashboard-chart-container">
               <ResponsiveContainer width="100%" height={240}>
-                <BarChart data={weeklyChartData} barGap={6} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
+                <BarChart data={weeklyChartData} barGap={6} margin={{ top: 12, right: 10, left: -16, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.04)" vertical={false} />
                   <XAxis
                     dataKey="day"
                     stroke="var(--text-secondary)"
-                    fontSize={12}
+                    fontSize={11}
                     tickLine={false}
                     axisLine={{ stroke: 'var(--border-subtle)' }}
+                    tick={{ fill: 'var(--text-secondary)' }}
                   />
                   <YAxis
                     stroke="var(--text-secondary)"
-                    fontSize={12}
+                    fontSize={11}
                     tickLine={false}
                     axisLine={false}
                     unit="h"
+                    tick={{ fill: 'var(--text-secondary)' }}
                   />
                   <Tooltip content={<CustomChartTooltip />} />
                   <Bar
                     dataKey="focus"
                     name="Deep Work"
-                    fill="var(--accent-primary)"
+                    fill="var(--accent-secondary)"
                     radius={[5, 5, 0, 0]}
                   />
                   <Bar
                     dataKey="recovery"
                     name="Recovery"
-                    fill="#475569"
+                    fill="#334155"
                     radius={[5, 5, 0, 0]}
                   />
                 </BarChart>

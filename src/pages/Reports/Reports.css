@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Productivity Reports Styles - 24horc Midnight Black & Electric Violet Theme
+   ========================================================================== */
+
+.reports-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 1. Page Header */
+.reports-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.reports-header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.reports-badge-row {
+  margin-bottom: 4px;
+}
+
+.reports-page-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  margin: 0 0 4px 0;
+}
+
+.reports-page-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* 2. Range Filter Bar */
+.reports-filter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.reports-range-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 3px;
+}
+
+.reports-range-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.reports-range-tab:hover {
+  color: var(--text-primary);
+}
+
+.reports-range-tab.active {
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.reports-custom-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.reports-date-input {
+  padding: 6px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-sans);
+}
+
+/* 3. Top Summary Metrics Grid */
+.reports-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+.reports-metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 135px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.reports-metric-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md), 0 0 16px rgba(139, 92, 246, 0.08);
+  transform: translateY(-2px);
+}
+
+.reports-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xs);
+}
+
+.reports-metric-label {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.reports-metric-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reports-icon-violet {
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.reports-icon-emerald {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.reports-icon-indigo {
+  background: rgba(99, 102, 241, 0.16);
+  color: #818CF8;
+}
+
+.reports-icon-amber {
+  background: rgba(234, 179, 8, 0.16);
+  color: #FBBF24;
+}
+
+.reports-metric-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.reports-metric-value {
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.reports-metric-unit {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.reports-metric-footer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* 4. Charts Grid */
+.reports-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.reports-chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.reports-chart-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.reports-chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.reports-chart-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 2px 0;
+}
+
+.reports-chart-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.reports-chart-container {
+  width: 100%;
+  height: 280px;
+  position: relative;
+}
+
+/* Custom Tooltip */
+.reports-chart-tooltip {
+  background: #111116;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reports-tooltip-label {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+.reports-tooltip-val {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+}
+
+/* Empty Chart State */
+.reports-chart-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  gap: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .reports-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reports-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .reports-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .reports-filter-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+
+  .reports-range-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .reports-custom-range-inputs {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .reports-chart-card {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 520px) {
+  .reports-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reports-chart-container {
+    height: 220px;
+  }
+
+  .reports-date-input {
+    width: 100%;
+  }
+
+  .reports-chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .reports-metric-card {
+    padding: var(--spacing-md);
+    min-height: 115px;
+  }
+
+  .reports-chart-card {
+    padding: var(--spacing-md);
+  }
+
+  .reports-range-tab {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
